@@ -1,0 +1,96 @@
+.page { min-height: 100vh; }
+.wrapper {
+  padding-top: 5.5rem; padding-bottom: 3rem;
+  display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+}
+
+/* Progress */
+.progressWrap { width: 100%; text-align: center; margin-bottom: 2.5rem; }
+.stepIndicator { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 0.5rem; }
+.step {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bg-secondary); border: 2px solid var(--border);
+  color: var(--text-muted); font-size: 0.85rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; transition: all 0.3s;
+}
+.stepDone { background: #00c6a2; border-color: #00c6a2; color: white; }
+.stepActive {
+  background: linear-gradient(135deg, #6c63ff, #9c88ff);
+  border-color: transparent; color: white; box-shadow: 0 0 0 4px rgba(108,99,255,0.2);
+}
+.stepLine { width: 60px; height: 2px; background: var(--border); }
+
+/* Card */
+.card {
+  width: 100%; max-width: 580px;
+  background: var(--bg-card); border-radius: 28px;
+  border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+  padding: 2.5rem 2.5rem 2rem;
+  animation: scaleIn 0.4s ease;
+}
+.roleBadgeWrap { text-align: center; margin-bottom: 1rem; }
+.roleBadge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: linear-gradient(135deg, #6c63ff22, #00c6a222);
+  border: 1px solid rgba(108,99,255,0.3);
+  color: var(--accent); padding: 0.4rem 1.2rem;
+  border-radius: 50px; font-size: 0.9rem; font-weight: 700;
+}
+.title {
+  font-size: 1.8rem; font-weight: 900; color: var(--text-primary);
+  font-family: 'Outfit', sans-serif; text-align: center; margin-bottom: 0.3rem;
+}
+.subtitle { color: var(--text-secondary); text-align: center; font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0.5rem; background: var(--bg-secondary); padding: 0.4rem; border-radius: 14px; margin-bottom: 1.75rem; }
+.tab {
+  flex: 1; padding: 0.6rem; border: none; background: none; cursor: pointer;
+  color: var(--text-muted); font-size: 0.875rem; font-weight: 600;
+  border-radius: 10px; transition: all 0.2s; font-family: 'Inter', sans-serif;
+}
+.tab:disabled { opacity: 0.5; cursor: not-allowed; }
+.tabActive { background: var(--bg-card); color: var(--text-primary); box-shadow: var(--shadow-sm); }
+
+/* Form */
+.formGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.inputError { border-color: var(--accent-3) !important; }
+.error { font-size: 0.78rem; color: var(--accent-3); margin-top: 0.2rem; }
+
+.ageDisplay { position: relative; }
+.ageBadge {
+  position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+  font-size: 0.78rem; font-weight: 700; color: var(--accent-2);
+  background: rgba(0,198,162,0.12); padding: 0.2rem 0.5rem; border-radius: 50px;
+}
+
+.selectWrap { position: relative; }
+.selectArrow {
+  position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+  pointer-events: none; color: var(--text-muted); font-size: 0.7rem;
+}
+
+.nextBtn { grid-column: 1/-1; margin-top: 0.5rem; }
+.nextBtnWrap { grid-column: 1/-1; margin-top: 0.5rem; }
+.formActions { grid-column: 1/-1; display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+.autoFilled { font-size: 0.75rem; color: var(--accent-2); margin-top: 0.25rem; display: block; }
+
+/* Preview */
+.preview {
+  margin-top: 1.25rem; padding: 1rem;
+  background: var(--bg-secondary); border-radius: 12px; border: 1px solid var(--border);
+}
+.previewLabel { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
+.previewChips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip {
+  background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--text-secondary); padding: 0.25rem 0.6rem;
+  border-radius: 50px; font-size: 0.78rem; font-weight: 500;
+}
+
+@keyframes scaleIn { from { opacity:0; transform:scale(0.97); } to { opacity:1; transform:scale(1); } }
+
+@media (max-width: 600px) {
+  .card { padding: 1.75rem 1.25rem; border-radius: 20px; }
+  .formGrid { grid-template-columns: 1fr; }
+}
